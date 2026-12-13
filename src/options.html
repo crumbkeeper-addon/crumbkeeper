@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Crumbkeeper settings</title><link rel="stylesheet" href="style.css">
+<style>
+body { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 20px; } h2 { font-size: 15px; margin-top: 28px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.field { display:flex; align-items:center; gap:8px; margin: 8px 0; }
+table { width:100%; border-collapse: collapse; } td, th { text-align:left; padding:6px; border-bottom:1px solid var(--line); }
+.add { display:flex; gap:6px; flex-wrap:wrap; margin: 10px 0; } .add input[type=text] { flex: 1 1 220px; }
+#msg { min-height: 1.4em; } .intro { background: var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+</style></head>
+<body>
+<h1>Crumbkeeper</h1>
+<div class="intro">When you close the last tab of a website, its cookies and site data are deleted after a short delay, unless the site is on your keep list. Coming from Cookie AutoDelete? Export your list there (Settings → Export) and import it below.</div>
+
+<h2>Cleaning</h2>
+<div class="field"><input type="checkbox" id="enabled"><label for="enabled">Clean automatically when a site's last tab closes</label></div>
+<div class="field"><label for="delaySec">Wait</label><input type="number" id="delaySec" min="1" max="3600" style="width:80px"><span>seconds after the tab closes</span></div>
+<div class="field"><input type="checkbox" id="cleanOnStartup"><label for="cleanOnStartup">Also clean when Firefox starts (removes "keep until restart" sites)</label></div>
+<div class="field"><input type="checkbox" id="cleanSiteData"><label for="cleanSiteData">Also delete site data (local storage, IndexedDB, service workers)</label></div>
+<div class="field"><input type="checkbox" id="showBadge"><label for="showBadge">Show ✓ / R on the toolbar icon for kept sites</label></div>
+
+<h2>Keep list</h2>
+<p class="muted">"example.com" keeps example.com and all its subdomains. Use /regex/ for a regular expression matched against the hostname.</p>
+<div class="add">
+  <input type="text" id="newExpr" placeholder="example.com">
+  <select id="newList"><option value="keep">Keep always</option><option value="session">Keep until restart</option></select>
+  <select id="newContainer"><option value="*">All containers</option></select>
+  <button id="addBtn" class="primary">Add</button>
+</div>
+<table><thead><tr><th>Site</th><th>Kept</th><th>Container</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+
+<h2>Import / export</h2>
+<div class="add">
+  <input type="file" id="file" accept=".json,application/json">
+  <button id="importBtn">Import list</button>
+  <button id="exportBtn">Export</button>
+</div>
+<div id="msg" class="muted"></div>
+<script src="psl.js"></script><script src="core.js"></script><script src="options.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+body { width: 320px; padding: 12px; }
+h1 { font-size: 14px; margin: 0 0 8px; display:flex; justify-content:space-between; align-items:center; }
+.site { font-weight: 600; font-size: 15px; word-break: break-all; }
+.status { margin: 4px 0 10px; }
+.row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom: 8px; }
+.row button { flex: 1 1 auto; }
+.stats { border-top:1px solid var(--line); padding-top:8px; margin-top:6px; }
+.pro { margin-top:10px; padding:8px; border:1px dashed var(--line); border-radius:8px; }
+.pro button { width:100%; margin-top:6px; }
+label.toggle { display:flex; gap:6px; align-items:center; font-weight: normal; font-size: 12px; }
+#perm { display:none; background:#fef3c7; color:#78350f; padding:8px; border-radius:6px; margin-bottom:8px; }
+</style></head>
+<body>
+<h1><span id="appname">Crumbkeeper</span><label class="toggle"><input type="checkbox" id="enabled"> Auto-clean</label></h1>
+<div id="perm">Firefox has not granted access to sites yet, so nothing can be cleaned. <button id="grant" class="primary">Allow access</button></div>
+<div class="site" id="site">—</div>
+<div class="status" id="status"></div>
+<div class="row">
+  <button id="keep">Keep always</button>
+  <button id="session">Keep until restart</button>
+</div>
+<div class="row">
+  <button id="clean" class="primary">Clean closed sites now</button>
+</div>
+<div class="stats muted" id="stats"></div>
+<div class="pro">
+  <strong>Pro (coming):</strong> sync your keep-list across computers, per-container rules and clean schedules.
+  <button id="pro">Notify me when Pro is ready</button>
+</div>
+<div class="row" style="margin-top:8px"><button id="options">Settings and lists</button></div>
+<script src="psl.js"></script><script src="core.js"></script><script src="config.js"></script><script src="popup.js"></script>
+</body></html>

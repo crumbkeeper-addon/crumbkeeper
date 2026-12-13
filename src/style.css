@@ -1,0 +1,10 @@
+:root { --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --keep:#15803d; --session:#b45309; --clean:#b91c1c; --card:#f9fafb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1c1b22; --fg:#f3f4f6; --muted:#9ca3af; --line:#3f3f46; --accent:#60a5fa; --keep:#4ade80; --session:#fbbf24; --clean:#f87171; --card:#26252c; } }
+* { box-sizing: border-box; }
+body { margin:0; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+button { font: inherit; padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
+.muted { color: var(--muted); }
+.keep { color: var(--keep); } .session { color: var(--session); } .clean { color: var(--clean); }
+input[type=text], input[type=number], select { font: inherit; padding:5px 7px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }

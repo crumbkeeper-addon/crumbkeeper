@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Crumbkeeper",
+  "version": "0.1.2",
+  "description": "Cookie AutoDelete alternative: deletes a site's cookies and data when its last tab closes. Keep list, containers, CAD import.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": [
+    "cookies",
+    "tabs",
+    "storage",
+    "alarms",
+    "browsingData",
+    "contextualIdentities"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "psl.js",
+      "core.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Crumbkeeper",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "crumbkeeper@crumbkeeper.addon",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
