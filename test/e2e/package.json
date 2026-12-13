@@ -1,0 +1,1 @@
+{ "name": "tcc-e2e", "private": true, "devDependencies": { "selenium-webdriver": "4.27.0" } }
