@@ -4,6 +4,9 @@ A Firefox add-on that deletes a website's cookies and site data a few seconds af
 
 Install: https://addons.mozilla.org/firefox/addon/crumbkeeper/
 
+## How it differs from Firefox's own setting
+Firefox can delete cookies and site data when you quit the browser (Settings → Privacy & Security → "Delete cookies and site data when Firefox is closed"). Crumbkeeper deletes them seconds after you close a site's last tab, while Firefox stays open, so it suits people who leave the browser open for days.
+
 ## Features
 - Cleans cookies when a site's last tab closes (default 15 s), including partitioned cookies (Total Cookie Protection).
 - Optionally deletes local storage, IndexedDB and service workers.
